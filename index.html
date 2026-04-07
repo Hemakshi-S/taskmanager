@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCL Management System - Task & Cloud Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="page">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="login-header">
+                    <h1>🔐 CCL Management</h1>
+                    <p class="subtitle">Task Management & Cloud Storage System</p>
+                </div>
+                
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Enter email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full">Login</button>
+                </form>
+                
+                <div class="demo-box">
+                    <p><strong>Demo Credentials:</strong></p>
+                    <p>👤 User: <code>user@ccl.com</code> / <code>user123</code></p>
+                    <p>👨‍💼 Admin: <code>admin@ccl.com</code> / <code>admin123</code></p>
+                    <p>🎓 Student: <code>student@ccl.com</code> / <code>student123</code></p>
+                </div>
+                
+                <p class="toggle-auth">Don't have an account? <a href="#" onclick="switchAuthPage('signup')">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGNUP PAGE -->
+    <div id="signupPage" class="page">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="login-header">
+                    <h1>📝 Create Account</h1>
+                    <p class="subtitle">Join CCL Management System</p>
+                </div>
+                
+                <form id="signupForm" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupEmail">Email</label>
+                        <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" placeholder="Create a password (min 6 characters)" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userRole">User Role</label>
+                        <select id="userRole" required>
+                            <option value="">-- Select Role --</option>
+                            <option value="user">User</option>
+                            <option value="student">Student</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success btn-full">Create Account</button>
+                </form>
+                
+                <p class="toggle-auth">Already have an account? <a href="#" onclick="switchAuthPage('login')">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <div id="dashboardPage" class="page">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎯 CCL Manager</h2>
+                <button class="btn-theme" onclick="toggleDarkMode()" title="Toggle Dark Mode">🌙</button>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#" onclick="switchDashboardTab('dashboard')" class="nav-item active" data-tab="dashboard">📊 Dashboard</a></li>
+                <li><a href="#" onclick="switchDashboardTab('tasks')" class="nav-item" data-tab="tasks">✓ Tasks</a></li>
+                <li><a href="#" onclick="switchDashboardTab('storage')" class="nav-item" data-tab="storage">☁️ Cloud Storage</a></li>
+                <li><a href="#" onclick="switchDashboardTab('progress')" class="nav-item" data-tab="progress">📈 Progress</a></li>
+                <li><a href="#" onclick="switchDashboardTab('search')" class="nav-item" data-tab="search">🔍 Search</a></li>
+                <li><a href="#" onclick="switchDashboardTab('reports')" class="nav-item" data-tab="reports">📄 Reports</a></li>
+                <li id="adminNavItem" style="display:none;"><a href="#" onclick="switchDashboardTab('admin')" class="nav-item" data-tab="admin">⚙️ Admin Panel</a></li>
+            </ul>
+            
+            <div class="user-info">
+                <p id="userEmail" class="email">user@ccl.com</p>
+                <p id="userRole" class="role">User</p>
+                <p id="lastLogin" class="timestamp">Last login: --:--:--</p>
+                <button class="btn btn-logout" onclick="handleLogout()">Logout</button>
+            </div>
+        </nav>
+
+        <div class="main-content">
+            <header class="header">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="header-right">
+                    <span id="currentTime"></span>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- DASHBOARD TAB -->
+                <div id="dashboardTab" class="tab-content active">
+                    <div class="dashboard-grid">
+                        <!-- Welcome Card -->
+                        <div class="card welcome-card" style="grid-column: 1 / -1;">
+                            <h2>Welcome, <span id="userName">User</span>! 👋</h2>
+                            <p>Manage your tasks, track progress, and access cloud storage</p>
+                            <p class="timestamp" id="welcomeTime"></p>
+                        </div>
+
+                        <!-- Stats Cards -->
+                        <div class="card stat-card">
+                            <div class="stat-icon">📋</div>
+                            <div class="stat-content">
+                                <h3 id="totalTasks">0</h3>
+                                <p>Total Tasks</p>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-content">
+                                <h3 id="completedTasks">0</h3>
+                                <p>Completed</p>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon">⏳</div>
+                            <div class="stat-content">
+                                <h3 id="pendingTasks">0</h3>
+                                <p>Pending</p>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon">💾</div>
+                            <div class="stat-content">
+                                <h3 id="storageUsed">0%</h3>
+                                <p>Storage Used</p>
+                            </div>
+                        </div>
+
+                        <!-- Progress Card -->
+                        <div class="card" style="grid-column: 1 / -1;">
+                            <h3>Overall Progress</h3>
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div id="mainProgressFill" class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <p id="progressText">0 / 0 tasks completed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TASKS TAB -->
+                <div id="tasksTab" class="tab-content">
+                    <div class="card">
+                        <h2>Task Management</h2>
+                        <div class="task-controls">
+                            <input type="text" id="taskInput" placeholder="Enter task title..." maxlength="100">
+                            <select id="taskPriority">
+                                <option value="Low">Low Priority</option>
+                                <option value="Medium" selected>Medium Priority</option>
+                                <option value="High">High Priority</option>
+                            </select>
+                            <button class="btn btn-success" onclick="addNewTask()">+ New Task</button>
+                        </div>
+
+                        <div class="filter-controls">
+                            <button class="filter-btn active" onclick="filterTasks('all')">All</button>
+                            <button class="filter-btn" onclick="filterTasks('active')">Active</button>
+                            <button class="filter-btn" onclick="filterTasks('completed')">Completed</button>
+                            <button class="filter-btn" onclick="filterTasks('high')">High Priority</button>
+                        </div>
+
+                        <div id="tasksList" class="tasks-list"></div>
+                        <p id="noTasksMsg" class="empty-message">No tasks yet. Create one to get started! 🚀</p>
+                    </div>
+                </div>
+
+                <!-- CLOUD STORAGE TAB -->
+                <div id="storageTab" class="tab-content">
+                    <div class="card">
+                        <h2>☁️ Cloud Storage</h2>
+                        <div class="storage-upload">
+                            <input type="file" id="fileInput" multiple>
+                            <button class="btn btn-primary" onclick="uploadFile()">Upload Files</button>
+                        </div>
+
+                        <div class="storage-stats">
+                            <p>Storage Used: <span id="storagePercent">0%</span> / 100MB</p>
+                            <div class="storage-progress">
+                                <div class="storage-fill" id="storageFill"></div>
+                            </div>
+                        </div>
+
+                        <h3>Uploaded Files</h3>
+                        <div id="filesList" class="files-list"></div>
+                        <p id="noFilesMsg" class="empty-message">No files uploaded yet 📁</p>
+                    </div>
+                </div>
+
+                <!-- PROGRESS TAB -->
+                <div id="progressTab" class="tab-content">
+                    <div class="card">
+                        <h2>📈 Progress Tracker</h2>
+                        <div class="progress-tracker">
+                            <canvas id="progressChart" width="400" height="200"></canvas>
+                        </div>
+                        <div id="progressStats"></div>
+                    </div>
+                </div>
+
+                <!-- SEARCH TAB -->
+                <div id="searchTab" class="tab-content">
+                    <div class="card">
+                        <h2>🔍 Search & Filter</h2>
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Search tasks, files..." oninput="performSearch()">
+                            <select id="searchFilter">
+                                <option value="">All Types</option>
+                                <option value="tasks">Tasks Only</option>
+                                <option value="files">Files Only</option>
+                            </select>
+                        </div>
+                        <div id="searchResults" class="search-results"></div>
+                    </div>
+                </div>
+
+                <!-- REPORTS TAB -->
+                <div id="reportsTab" class="tab-content">
+                    <div class="card">
+                        <h2>📄 Generate Reports</h2>
+                        <div class="report-options">
+                            <button class="btn btn-primary" onclick="generatePDFReport()">📥 Download PDF Report</button>
+                            <button class="btn btn-primary" onclick="generateCSVReport()">📊 Download CSV Report</button>
+                            <button class="btn btn-primary" onclick="generateJSONReport()">📋 Download JSON Data</button>
+                        </div>
+                        <div id="reportPreview" class="report-preview"></div>
+                    </div>
+                </div>
+
+                <!-- ADMIN PANEL TAB -->
+                <div id="adminTab" class="tab-content">
+                    <div class="card">
+                        <h2>⚙️ Admin Panel</h2>
+                        <div class="admin-section">
+                            <h3>User Management</h3>
+                            <table id="usersTable" class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Tasks</th>
+                                        <th>Last Active</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="admin-section">
+                            <h3>System Statistics</h3>
+                            <div id="adminStats" class="admin-stats"></div>
+                        </div>
+
+                        <div class="admin-section">
+                            <h3>Activity Logs</h3>
+                            <div id="activityLogs" class="activity-logs"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
